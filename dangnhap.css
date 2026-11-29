@@ -1,11 +1,102 @@
-.dangnhap {
-    height: 400px;
-    width: 400px;
-    border: 1px solid #d3c8c8;
-    margin: 15px auto;
+/* .login-form input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 20px;
+    border: 1px solid #E6EAF2;
     border-radius: 10px;
+}
 
+nút 
+.login-form button {
+    width: 100%;
+    padding: 14px;
+    background: #759FE8;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.login-form {
+    width: 55%;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px;
+}
+
+
+.login-form input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 20px;
+    border: 1px solid #E6EAF2;
+    border-radius: 10px;
+}
+
+
+.login-form button {
+    width: 100%;
+    padding: 14px;
+    background: #759FE8;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.container {
+    align-items: center;
+
+} */
+body {
+    background-color: 	#F6F8FC;
+    display: flex;
+    justify-content: center; /* Căn giữa theo chiều ngang */
+    align-items: center;     /* Căn giữa theo chiều dọc */
+    min-height: 100vh;
+    margin: 0;
+}
+
+
+.container {
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 500px;
+    
     padding: 20px;
-    margin-top: 50px;
-
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+.row {
+    
+    margin: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+     	
+}
+#r1 {
+    background-color: #EAF1FF;
+    color: #303B50;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    width: 100%;
+    flex: 0 0 45%
+}
+#r2 {
+    background-color: #FFFFFF;
+    color: #303B50;
+    padding: 20px;
+    border-radius: 10px;
+    
+    width: 100%;
+    flex: 0 0 55%
+}
+input{
+    
 }
