@@ -1,0 +1,48 @@
+body {
+    background-color: 	#F6F8FC;
+    display: flex;
+    justify-content: center; /* Căn giữa theo chiều ngang */
+    align-items: center;     /* Căn giữa theo chiều dọc */
+    min-height: 100vh;
+    margin: 0;
+}
+
+
+.container {
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 500px;
+    
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+.row {
+    
+    margin: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+     	
+}
+#r1 {
+    background-color: #EAF1FF;
+    color: #303B50;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    width: 100%;
+    flex: 0 0 45%
+}
+#r2 {
+    background-color: #FFFFFF;
+    color: #303B50;
+    padding: 20px;
+    border-radius: 10px;
+    
+    width: 100%;
+    flex: 0 0 55%
+}

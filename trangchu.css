@@ -1,5 +1,21 @@
 nav {
-    background-color: #FFFFFF;
+    background-color: #a8bbff;
     
-    padding: 10px;
+    padding: 20px;
+    
+    position: sticky;
+    top: 0;
+}
+.header {
+   
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    background-color: #FFFFFF;
+
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin: 20px;
 }
