@@ -9,3 +9,159 @@ Thẻ điều hướng 1	#EAF1FF	#496B9B
 Thẻ điều hướng 2	#F0EBFF	#806CC0
 Thẻ điều hướng 3	#EAF7F0	#4A8064
 Thẻ điều hướng 4	#FFF5E4	#A47738 */
+
+/*<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="trangchu.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <style>
+        body {
+            background-color: #f6f3f4;
+        }
+        .nav-item a {
+            color: #303B50;
+        }
+    </style>
+
+</head>
+<body>
+    <nav class="navbar md:navbar-expand bg-1">
+  <div class="container-fluid">
+    <a class="navbar-brand "style="color: #303B50;" href="#">WORDWORTH</a>
+    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+    <dialog class="drawer drawer-end" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
+      <div class="drawer-header">
+        <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+      </div>
+      <div class="drawer-body mb-2 md:mb-0">
+        <ul class="nav navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="#">Kho Từ</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Trò Chơi</a>
+          </li>
+        // <li class="nav-item">
+            <button class="nav-link text-dark" type="button" data-bs-toggle="menu" aria-expanded="false">
+              Menu
+            </button>
+            <div class="menu">
+              <a class="menu-item" href="#">Action</a>
+              <a class="menu-item" href="#">Another action</a>
+              <hr class="menu-divider">
+              <a class="menu-item" href="#">Something else here</a>
+            </div>
+          </li> 
+         
+        </ul>
+        <div>
+            <a href="dangnhap.html">  <i class="bi bi-person"></i></a>
+        </div>
+         <form class="hstack gap-2" role="search">
+          <input class="form-control" type="search" placeholder="Search" aria-label="Search"/>
+          <button class="btn-solid btn-icon theme-secondary" type="submit">
+            <svg class="bi" width="16" height="16"><use href="#search" /></svg>
+          </button>
+        </form>
+        
+      </div>
+    </dialog>
+
+  </div>
+</nav>
+// header 
+
+<div>
+    <img src="anhbanner.jpe" alt="banner" style="width: 100%; height: 200px; object-fit: cover;" style="margin-top: 20px;">
+</div>
+
+// card thẻ từ vựng  
+
+<section>
+    <div>
+    <h2 class="text-dark p-2" style="color: #273a5d;">Bộ từ theo lĩnh vực</h2>
+
+
+    <div class="m-3 p-2 d-flex">
+        <div class="card " style="width: 18rem;">
+            <div class="card-body" style="background-color: #f6f3f4;">
+                // <img src="..." class="card-img" alt="...">
+                <h3 class="mt-2 mb-0" style="color: #303B50;">Môi trường</h3>
+                <p>20 từ</p>
+
+                <p class="card-text fg-2"></small>
+            </div>
+        </div>
+        <div class="card " style="width: 18rem;">
+            <div class="card-body" style="background-color: #f6f3f4;">
+                 //<img src="..." class="card-img" alt="..."> 
+                <h3 class="mt-2 mb-0" style="color: #303B50;">Thiên Nhiên</h3>
+                <p>20 từ</p>
+
+                <p class="card-text fg-2"></small>
+            </div>
+        </div>
+        <div class="card " style="width: 18rem;">
+            <div class="card-body" style="background-color: #f6f3f4;">
+                //<img src="..." class="card-img" alt="..."> 
+                <h3 class="mt-2 mb-0" style="color: #303B50;">Sinh Học</h3>
+                <p>20 từ</p>
+
+                <p class="card-text fg-2"></small>
+            </div>
+        </div>
+        <div class="card " style="width: 18rem;">
+            <div class="card-body" style="background-color: #f6f3f4;">
+                // <img src="..." class="card-img" alt="..."> 
+                <h3 class="mt-2 mb-0" style="color: #303B50;"> Máy Tính</h3>
+                <p>20 từ</p>
+
+                <p class="card-text fg-2"></small>
+            </div>
+        </div>
+        <div class="card " style="width: 18rem;">
+            <div class="card-body" style="background-color: #f6f3f4;">
+                // <img src="..." class="card-img" alt="...">
+                <h3 class="mt-2 mb-0" style="color: #303B50;">Tự tạo bộ từ </h3>
+                <button class="btn">tạo
+                </button>
+
+                <p class="card-text fg-2"></small>
+            </div>
+        </div>
+    </div>
+
+
+    <section>
+        <h3>Các trò chơi ôn từ</h3>
+
+        
+
+
+    </section>
+
+
+
+</div>
+</section>
+
+
+
+
+
+
+
+
+
+
+</body>
+</html> --> */

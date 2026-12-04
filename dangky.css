@@ -1,48 +1,125 @@
-body {
-    background-color: 	#F6F8FC;
-    display: flex;
-    justify-content: center; /* Căn giữa theo chiều ngang */
-    align-items: center;     /* Căn giữa theo chiều dọc */
-    min-height: 100vh;
-    margin: 0;
-}
 
+        /* Bảng màu:
+           - Dark Moss Green: #365004
+           - Apple Green: #8DA432
+           - Flax: #EDE383
+        */
+        body {
+            background-color: #EDE383; /* Flax */
+            background-image: radial-gradient(circle at top left, #8DA432 0%, transparent 32%),
+                              radial-gradient(circle at bottom right, #365004 0%, transparent 28%);
+            color: #365004; /* Dark Moss Green */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+            .btn-home-circle {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 1000;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%; /* Biến nút thành hình tròn */
+        background-color: #8DA432; /* Apple Green */
+        color: #365004; /* Dark Moss Green */
+        border: 2px solid #365004;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        text-decoration: none;
+        box-shadow: 0 6px 16px rgba(54, 80, 4, 0.22);
+        transition: all 0.2s ease;
+    }
 
-.container {
-    
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 500px;
-    
-    padding: 20px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
-}
-.row {
-    
-    margin: 5px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    height: 100%;
-     	
-}
-#r1 {
-    background-color: #EAF1FF;
-    color: #303B50;
-    padding: 20px;
-    border-radius: 10px;
-    text-align: center;
-    width: 100%;
-    flex: 0 0 45%
-}
-#r2 {
-    background-color: #FFFFFF;
-    color: #303B50;
-    padding: 20px;
-    border-radius: 10px;
-    
-    width: 100%;
-    flex: 0 0 55%
-}
+    .btn-home-circle:hover {
+        background-color: #365004; /* Dark Moss Green */
+        color: #EDE383; /* Flax */
+        transform: translateY(-2px) scale(1.05);
+    }
+        .register-card {
+            background-color: #ffffff;
+            border: 3px solid #365004; /* Dark Moss Green */
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 16px 36px rgba(54, 80, 4, 0.25);
+        }
+        .register-banner {
+            background-color: #365004; /* Dark Moss Green */
+            color: #EDE383; /* Flax */
+            padding: 2.5rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .brand-badge {
+            display: inline-block;
+            width: fit-content;
+            background-color: #8DA432; /* Apple Green */
+            color: #365004; /* Dark Moss Green */
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+        .register-form-area {
+            background-color: #ffffff;
+            color: #365004; /* Dark Moss Green */
+            padding: 2.2rem 2.5rem;
+        }
+        .form-control {
+            background-color: #faf8e6; /* Flax rất nhạt */
+            color: #365004; /* Dark Moss Green */
+            border: 2px solid #8DA432; /* Apple Green */
+            border-radius: 10px;
+            padding: 0.6rem 0.9rem;
+        }
+        .form-control:focus {
+            background-color: #ffffff;
+            color: #365004;
+            border-color: #365004;
+            box-shadow: 0 0 0 0.22rem rgba(141, 164, 50, 0.4);
+        }
+        .form-check-input {
+            border: 2px solid #365004;
+        }
+        .form-check-input:checked {
+            background-color: #8DA432; /* Apple Green */
+            border-color: #365004; /* Dark Moss Green */
+        }
+        .btn-apple {
+            background-color: #8DA432; /* Apple Green */
+            color: #365004; /* Dark Moss Green */
+            border: 2px solid #365004;
+            border-radius: 10px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            transition: all 0.2s ease;
+        }
+        .btn-apple:hover {
+            background-color: #365004; /* Dark Moss Green */
+            color: #EDE383; /* Flax */
+            transform: translateY(-2px);
+        }
+        .login-link {
+            color: #365004;
+            font-weight: 700;
+            background-color: #EDE383; /* Flax */
+            padding: 2px 8px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        .login-link:hover {
+            background-color: #8DA432; /* Apple Green */
+            color: #365004;
+        }
+        .alert-apple {
+            background-color: #EDE383;
+            color: #365004;
+            border: 2px solid #8DA432;
+            border-radius: 10px;
+            font-weight: 600;
+        }

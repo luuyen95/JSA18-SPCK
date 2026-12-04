@@ -1,21 +1,60 @@
-nav {
-    background-color: #a8bbff;
-    
-    padding: 20px;
-    
-    position: sticky;
-    top: 0;
-}
-.header {
-   
-    font-family: Arial, sans-serif;
-}
-
-.card {
-    background-color: #FFFFFF;
-
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    padding: 20px;
-    margin: 20px;
-}
+  /* Bảng màu:
+           - Dark Moss Green: #365004
+           - Apple Green: #8DA432
+           - Flax: #EDE383
+        */
+        body {
+            background-color: #EDE383; /* Flax */
+            color: #365004; /* Dark Moss Green */
+        }
+        .navbar-custom {
+            background-color: #ffffff;
+            border-bottom: 3px solid #8DA432; /* Apple Green */
+        }
+        .nav-link, .navbar-brand {
+            color: #365004 !important; /* Dark Moss Green */
+            font-weight: 600;
+        }
+        .nav-link:hover, .navbar-brand:hover {
+            color: #8DA432 !important; /* Apple Green */
+        }
+        .section-title {
+            color: #365004; /* Dark Moss Green */
+            border-left: 5px solid #8DA432; /* Apple Green */
+            padding-left: 12px;
+        }
+        .card-custom {
+            background-color: #ffffff;
+            border: 2px solid #8DA432; /* Apple Green */
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card-custom:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 18px rgba(54, 80, 4, 0.15);
+        }
+        .card-create-custom {
+            background-color: #f8f5d7; /* Flax nhạt */
+            border: 2px dashed #365004; /* Dark Moss Green */
+        }
+        .btn-custom {
+            background-color: #8DA432; /* Apple Green */
+            color: #365004; /* Dark Moss Green */
+            border: 1px solid #365004;
+            font-weight: 600;
+        }
+        .btn-custom:hover {
+            background-color: #365004; /* Dark Moss Green */
+            color: #EDE383; /* Flax */
+        }
+        .btn-outline-moss {
+            color: #365004; /* Dark Moss Green */
+            border: 1px solid #365004;
+            background-color: transparent;
+            font-weight: 500;
+        }
+        .btn-outline-moss:hover {
+            background-color: #8DA432; /* Apple Green */
+            color: #365004;
+        }
