@@ -4,6 +4,18 @@
            - Flax: #EDE383
         */
         body {
+                        
+                /* Lớp phủ kem/trắng mờ nhẹ giúp ảnh nền dịu mắt hơn, đặt phía trên ảnh thật */
+                background-image:
+                    linear-gradient(rgba(247, 243, 207, 0.45), rgba(220, 230, 184, 0.55)),
+                    url("img/nen.jpg");
+                background-size: cover;        /* Phủ kín toàn màn hình */
+                background-position: center;   /* Căn giữa bức ảnh */
+                background-repeat: no-repeat;  /* Không lặp lại ảnh */
+                background-attachment: fixed;  /* Giữ ảnh nền đứng yên khi cuộn trang */
+                color: #365004;
+                min-height: 100vh;
+            
             background-color: #EDE383; /* Flax */
             color: #365004; /* Dark Moss Green */
         }
