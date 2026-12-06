@@ -22,7 +22,7 @@ function loadcards(){
                     <div class="card-body">
                         <h4 class="card-title fw-bold">${cards[i].name}</h4>
                         <p class="card-text">${cards[i].soTu} từ</p>
-                        <a href="#" class="btn btn-sm btn-custom">Học ngay</a>
+                        <a href="flashcard.html" class="btn btn-sm btn-custom">Học ngay</a>
                     </div>
                 </div>
 
