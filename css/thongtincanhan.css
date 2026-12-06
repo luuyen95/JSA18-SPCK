@@ -1,0 +1,230 @@
+
+        /* Bảng màu WORDWORTH:
+           - Dark Moss Green: #365004
+           - Apple Green: #8DA432
+           - Flax: #EDE383
+        */
+        body {
+            background-color: #f4f1d6; /* Flax dịu nhẹ làm nền tổng thể */
+            color: #365004;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* 1. SIDEBAR BÊN TRÁI */
+        .sidebar {
+            width: 260px;
+            min-height: 100vh;
+            background-color: #365004; /* Dark Moss Green */
+            color: #EDE383; /* Flax */
+            padding: 1.8rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+        .sidebar-menu .nav-link {
+            color: #EDE383;
+            border-radius: 14px;
+            padding: 0.7rem 1rem;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .sidebar-menu .nav-link:hover {
+            background-color: rgba(141, 164, 50, 0.25);
+            color: #ffffff;
+        }
+        .sidebar-menu .nav-link.active {
+            background-color: #EDE383; /* Flax */
+            color: #365004; /* Dark Moss Green */
+            font-weight: 700;
+        }
+        .badge-count {
+            background-color: #8DA432; /* Apple Green */
+            color: #365004;
+            font-weight: 700;
+            border-radius: 999px;
+            padding: 2px 9px;
+            font-size: 0.78rem;
+        }
+
+        /* 2. KHUNG NỘI DUNG CHÍNH BÊN PHẢI */
+        .main-content {
+            flex-grow: 1;
+            padding: 1.5rem 2rem;
+        }
+        .card-dashboard {
+            background-color: #ffffff;
+            border: 1.5px solid rgba(141, 164, 50, 0.45);
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(54, 80, 4, 0.06);
+        }
+
+        /* Thanh tìm kiếm trên cùng */
+        .search-pill {
+            background-color: #faf8e8;
+            border: 1.5px solid #8DA432;
+            border-radius: 999px;
+            padding: 4px 6px 4px 16px;
+            display: flex;
+            align-items: center;
+        }
+        .search-pill input {
+            border: none;
+            background: transparent;
+            outline: none;
+            color: #365004;
+            font-size: 0.92rem;
+            width: 180px;
+        }
+        .btn-circle-sm {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: #8DA432;
+            color: #365004;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-circle-sm:hover {
+            background-color: #365004;
+            color: #EDE383;
+        }
+
+        /* Thẻ hồ sơ lớn */
+        .avatar-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: #EDE383;
+            border: 4px solid #8DA432;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+        .avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .social-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #365004;
+            color: #EDE383;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .social-circle:hover {
+            background-color: #8DA432;
+            color: #365004;
+            transform: translateY(-2px);
+        }
+
+        /* Timeline Bộ từ đang học */
+        .timeline-wrapper {
+            position: relative;
+            padding-left: 28px;
+        }
+        .timeline-wrapper::before {
+            content: "";
+            position: absolute;
+            left: 9px;
+            top: 24px;
+            bottom: 24px;
+            width: 2px;
+            background-color: #8DA432;
+        }
+        .timeline-item {
+            position: relative;
+            background-color: #faf8e8; /* Flax rất nhạt */
+            border: 1.5px solid rgba(141, 164, 50, 0.5);
+            border-radius: 16px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -26px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #EDE383;
+            border: 3px solid #365004;
+        }
+        .timeline-dot.done {
+            background-color: #8DA432;
+        }
+        .topic-icon-box {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background-color: #EDE383;
+            color: #365004;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+        }
+        .status-pill-done {
+            background-color: #8DA432;
+            color: #365004;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        .status-pill-progress {
+            background-color: #365004;
+            color: #EDE383;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        /* Thẻ nâng cấp bên phải */
+        .promo-card {
+            background-color: #365004; /* Dark Moss Green */
+            color: #EDE383;
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+        .btn-flax {
+            background-color: #8DA432; /* Apple Green */
+            color: #365004;
+            font-weight: 700;
+            border-radius: 999px;
+            border: none;
+        }
+        .btn-flax:hover {
+            background-color: #EDE383;
+            color: #365004;
+        }
+
+        /* Responsive cho màn hình nhỏ */
+        @media (max-width: 991px) {
+            .layout-wrapper {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+            }
+        }
+    

@@ -1,8 +1,8 @@
 let cards = [
-    {name: "Môi trường", image: "moitruong.jpg", soTu: 20},
-    {name: "Thiên Nhiên", image: "thiennhien.jpg", soTu: 20},
-    {name: "Sinh Học", image: "sinhhoc.jpg", soTu: 20},
-    {name: "Máy Tính", image: "maytinh.jpg", soTu: 20}
+    {name: "Môi trường", image: "img/moitruong.jpg", soTu: 20},
+    {name: "Thiên Nhiên", image: "img/thiennhien.jpg", soTu: 20},
+    {name: "Sinh Học", image: "img/sinhhoc.jpg", soTu: 20},
+    {name: "Máy Tính", image: "img/maytinh.jpg", soTu: 20}
 ]
 
 let LoadCard = document.getElementById("DanhSoBoTu")
