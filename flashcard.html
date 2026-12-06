@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chơi Flashcards - WORDWORTH</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="flashcard.css">
+
+    <style>
+        /* Bảng màu WORDWORTH:
+           - Dark Moss Green: #365004
+           - Apple Green: #8DA432
+           - Flax: #EDE383
+        */
+        body {
+            background-color: #EDE383; /* Flax */
+            background-image: radial-gradient(circle at top left, #8DA432 0%, transparent 28%),
+                              radial-gradient(circle at bottom right, #365004 0%, transparent 25%);
+            color: #365004;
+            min-height: 100vh;
+        }
+        .navbar-custom {
+            background-color: #ffffff;
+            border-bottom: 3px solid #8DA432;
+        }
+        .nav-link, .navbar-brand {
+            color: #365004 !important;
+            font-weight: 600;
+        }
+        .nav-link:hover, .navbar-brand:hover {
+            color: #8DA432 !important;
+        }
+
+        /* Thanh điều khiển chủ đề & tiến độ */
+        .control-panel {
+            background-color: #ffffff;
+            border: 2.5px solid #365004;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(54, 80, 4, 0.12);
+        }
+        .form-select-moss {
+            background-color: #faf8e6;
+            color: #365004;
+            border: 2px solid #8DA432;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        .progress {
+            height: 12px;
+            background-color: #faf8e6;
+            border: 1.5px solid #365004;
+            border-radius: 999px;
+        }
+        .progress-bar-moss {
+            background-color: #8DA432;
+        }
+
+        /* Khu vực thẻ Flashcard lật 3D */
+        .flashcard-scene {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 620px;
+            height: 340px;
+            margin: 0 auto;
+            cursor: pointer;
+        }
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flashcard-scene.is-flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+        .flashcard-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 24px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 14px 32px rgba(54, 80, 4, 0.2);
+        }
+        /* Mặt trước: Từ tiếng Anh */
+        .flashcard-front {
+            background-color: #ffffff;
+            color: #365004;
+            border: 3px solid #365004;
+        }
+        /* Mặt sau: Nghĩa tiếng Việt */
+        .flashcard-back {
+            background-color: #365004;
+            color: #EDE383;
+            border: 3px solid #8DA432;
+            transform: rotateY(180deg);
+        }
+        .card-badge {
+            background-color: #8DA432;
+            color: #365004;
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 4px 14px;
+            border-radius: 999px;
+        }
+        .word-main {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+        .word-phonetic {
+            font-size: 1.15rem;
+            color: #8DA432;
+            font-weight: 600;
+        }
+        .example-box {
+            background-color: rgba(237, 227, 131, 0.14);
+            border: 1px dashed #8DA432;
+            border-radius: 12px;
+            padding: 0.75rem 1.2rem;
+            font-size: 0.95rem;
+        }
+
+        /* Các nút điều khiển bên dưới */
+        .btn-apple {
+            background-color: #8DA432;
+            color: #365004;
+            border: 2px solid #365004;
+            border-radius: 12px;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .btn-apple:hover {
+            background-color: #365004;
+            color: #EDE383;
+        }
+        .btn-moss-outline {
+            background-color: #ffffff;
+            color: #365004;
+            border: 2px solid #365004;
+            border-radius: 12px;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+        .btn-moss-outline:hover {
+            background-color: #365004;
+            color: #EDE383;
+        }
+        .btn-round-nav {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            color: #365004;
+            border: 2px solid #365004;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            transition: all 0.2s;
+        }
+        .btn-round-nav:hover {
+            background-color: #8DA432;
+            color: #365004;
+        }
+
+        /* Nút tròn ngôi nhà quay về trang chủ */
+        .btn-home-circle {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #8DA432;
+            color: #365004;
+            border: 2px solid #365004;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            text-decoration: none;
+            box-shadow: 0 6px 16px rgba(54, 80, 4, 0.25);
+            transition: all 0.2s ease;
+        }
+        .btn-home-circle:hover {
+            background-color: #365004;
+            color: #EDE383;
+            transform: translateY(-2px) scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nút tròn quay về trang chủ -->
+    <a href="index.html" class="btn-home-circle" title="Về trang chủ" aria-label="Về trang chủ">
+        <i class="bi bi-house-door-fill"></i>
+    </a>
+
+    <!-- 1. THANH ĐIỀU HƯỚNG -->
+    <nav class="navbar navbar-expand-lg navbar-custom shadow-sm px-4">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index.html">WORDWORTH</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuChinh">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuChinh">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Trang Chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="khotu.html">Kho Từ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active text-decoration-underline" href="flashcard.html">Flashcards</a>
+                    </li>
+                </ul>
+
+                <a href="thongtincanhan.html" class="fs-4 nav-link p-0" title="Trang cá nhân">
+                    <i class="bi bi-person-circle"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. NỘI DUNG CHÍNH -->
+    <main class="container py-4">
+
+        <!-- Khung chọn chủ đề & thanh tiến độ -->
+        <section class="control-panel p-3 p-md-4 mb-4 mx-auto" style="max-width: 720px;">
+            <div class="row align-items-center g-3 mb-3">
+                <div class="col-sm-6">
+                    <label for="chon-chu-de" class="form-label fw-bold mb-1">Chủ đề đang học:</label>
+                    <select id="chon-chu-de" class="form-select form-select-moss">
+                        <option value="moi-truong">Môi trường</option>
+                        <option value="thien-nhien">Thiên Nhiên</option>
+                        <option value="sinh-hoc">Sinh Học</option>
+                        <option value="may-tinh">Máy Tính</option>
+                    </select>
+                </div>
+                <div class="col-sm-6 text-sm-end">
+                    <div class="fw-bold fs-5" id="chi-so-the">Thẻ 1 / 5</div>
+                    <small class="fw-semibold" style="color: #8DA432;" id="dem-da-thuoc">Đã thuộc: 0 từ</small>
+                </div>
+            </div>
+
+            <div class="progress">
+                <div id="thanh-tien-do" class="progress-bar progress-bar-moss" role="progressbar" style="width: 20%;"></div>
+            </div>
+        </section>
+
+        <!-- Thẻ Flashcard 3D -->
+        <section class="mb-4">
+            <div class="flashcard-scene" id="the-flashcard" title="Bấm vào thẻ để lật">
+                <div class="flashcard-inner">
+
+                    <!-- Mặt trước -->
+                    <div class="flashcard-face flashcard-front">
+                        <div class="w-100 d-flex justify-content-between align-items-center">
+                            <span class="card-badge" id="nhan-chu-de-truoc">MÔI TRƯỜNG</span>
+                            <span class="small fw-semibold opacity-75"><i class="bi bi-hand-index-thumb me-1"></i> Bấm để lật</span>
+                        </div>
+
+                        <div>
+                            <div class="word-main mb-2" id="tu-tieng-anh">Environment</div>
+                            <div class="word-phonetic" id="phien-am">/ɪnˈvaɪ.rən.mənt/</div>
+                        </div>
+
+                        <div class="small fw-semibold opacity-75">Mặt trước • Từ vựng</div>
+                    </div>
+
+                    <!-- Mặt sau -->
+                    <div class="flashcard-face flashcard-back">
+                        <div class="w-100 d-flex justify-content-between align-items-center">
+                            <span class="card-badge">NGHĨA TIẾNG VIỆT</span>
+                            <span class="small fw-semibold opacity-75"><i class="bi bi-arrow-repeat me-1"></i> Bấm để quay lại</span>
+                        </div>
+
+                        <div class="px-2">
+                            <div class="word-main mb-3" style="font-size: 2.1rem;" id="nghia-tieng-viet">Môi trường</div>
+                            <div class="example-box" id="cau-vi-du">
+                                We must protect our natural environment.
+                            </div>
+                        </div>
+
+                        <div class="small fw-semibold opacity-75">Mặt sau • Giải nghĩa & Ví dụ</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Cụm nút điều khiển -->
+        <section class="mx-auto" style="max-width: 620px;">
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                <button type="button" id="btn-truoc" class="btn-round-nav" title="Thẻ trước">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <button type="button" id="btn-on-lai" class="btn btn-moss-outline px-3 py-2">
+                        <i class="bi bi-arrow-counterclockwise me-1"></i> Cần ôn lại
+                    </button>
+                    <button type="button" id="btn-da-thuoc" class="btn btn-apple px-4 py-2">
+                        <i class="bi bi-check-circle-fill me-1"></i> Đã thuộc
+                    </button>
+                </div>
+
+                <button type="button" id="btn-sau" class="btn-round-nav" title="Thẻ tiếp theo">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="text-center">
+                <button type="button" id="btn-tron-the" class="btn btn-sm btn-moss-outline px-3 py-1 rounded-pill">
+                    <i class="bi bi-shuffle me-1"></i> Trộn ngẫu nhiên thẻ
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Kho dữ liệu từ vựng theo chủ đề
+        const khoDuLieuTu = {
+            "moi-truong": {
+                tenChuDe: "MÔI TRƯỜNG",
+                danhSach: [
+                    { tu: "Environment", phienAm: "/ɪnˈvaɪ.rən.mənt/", nghia: "Môi trường", viDu: "We should keep the environment clean." },
+                    { tu: "Pollution", phienAm: "/pəˈluː.ʃən/", nghia: "Sự ô nhiễm", viDu: "Air pollution is a serious problem in big cities." },
+                    { tu: "Recycle", phienAm: "/ˌriːˈsaɪ.kəl/", nghia: "Tái chế", viDu: "Remember to recycle plastic bottles and paper." },
+                    { tu: "Renewable", phienAm: "/rɪˈnjuː.ə.bəl/", nghia: "Có thể tái tạo", viDu: "Solar energy is a renewable resource." },
+                    { tu: "Conservation", phienAm: "/ˌkɒn.səˈveɪ.ʃən/", nghia: "Sự bảo tồn", viDu: "Wildlife conservation helps save endangered animals." }
+                ]
+            },
+            "thien-nhien": {
+                tenChuDe: "THIÊN NHIÊN",
+                danhSach: [
+                    { tu: "Forest", phienAm: "/ˈfɒr.ɪst/", nghia: "Khu rừng", viDu: "Many birds live in this tropical forest." },
+                    { tu: "Waterfall", phienAm: "/ˈwɔː.tə.fɔːl/", nghia: "Thác nước", viDu: "The waterfall looks amazing after the rain." },
+                    { tu: "Meadow", phienAm: "/ˈmed.əʊ/", nghia: "Đồng cỏ", viDu: "Wildflowers grow across the green meadow." },
+                    { tu: "Horizon", phienAm: "/həˈraɪ.zən/", nghia: "Đường chân trời", viDu: "The sun slowly sank below the horizon." },
+                    { tu: "Breeze", phienAm: "/briːz/", nghia: "Làn gió nhẹ", viDu: "A cool breeze blew from the sea." }
+                ]
+            },
+            "sinh-hoc": {
+                tenChuDe: "SINH HỌC",
+                danhSach: [
+                    { tu: "Cell", phienAm: "/sel/", nghia: "Tế bào", viDu: "Every living organism is made of cells." },
+                    { tu: "Ecosystem", phienAm: "/ˈiː.kəʊˌsɪs.təm/", nghia: "Hệ sinh thái", viDu: "Coral reefs are rich marine ecosystems." },
+                    { tu: "Photosynthesis", phienAm: "/ˌfəʊ.təʊˈsɪn.θə.sɪs/", nghia: "Quá trình quang hợp", viDu: "Plants use sunlight for photosynthesis." },
+                    { tu: "Species", phienAm: "/ˈspiː.ʃiːz/", nghia: "Loài sinh vật", viDu: "Over a thousand species live in this park." },
+                    { tu: "Habitat", phienAm: "/ˈhæb.ɪ.tæt/", nghia: "Môi trường sống", viDu: "The panda's natural habitat is the bamboo forest." }
+                ]
+            },
+            "may-tinh": {
+                tenChuDe: "MÁY TÍNH",
+                danhSach: [
+                    { tu: "Algorithm", phienAm: "/ˈæl.ɡə.rɪ.ðəm/", nghia: "Thuật toán", viDu: "Search engines use complex algorithms." },
+                    { tu: "Database", phienAm: "/ˈdeɪ.tə.beɪs/", nghia: "Cơ sở dữ liệu", viDu: "User accounts are stored in a secure database." },
+                    { tu: "Hardware", phienAm: "/ˈhɑːd.weər/", nghia: "Phần cứng", viDu: "The keyboard and monitor are computer hardware." },
+                    { tu: "Browser", phienAm: "/ˈbraʊ.zər/", nghia: "Trình duyệt web", viDu: "Open the HTML file in your web browser." },
+                    { tu: "Shortcut", phienAm: "/ˈʃɔːt.kʌt/", nghia: "Phím tắt / Lối tắt", viDu: "Ctrl + S is the shortcut to save a file." }
+                ]
+            }
+        };
+
+        
+    </script>
+</body>
+</html>

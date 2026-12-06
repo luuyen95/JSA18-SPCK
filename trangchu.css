@@ -58,3 +58,17 @@
             background-color: #8DA432; /* Apple Green */
             color: #365004;
         }
+            .btn-xem-them {
+        background-color: #8DA432; /* Apple Green */
+        color: #365004; /* Dark Moss Green */
+        border: 2px solid #365004;
+        border-radius: 999px; /* Bo tròn hai đầu mềm mại */
+        font-weight: 700;
+        transition: all 0.2s ease;
+    }
+
+    .btn-xem-them:hover {
+        background-color: #365004; /* Dark Moss Green */
+        color: #EDE383; /* Flax */
+        transform: translateY(-2px);
+    }

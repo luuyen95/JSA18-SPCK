@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ Sơ Cá Nhân - WORDWORTH</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+
+    <style>
+        /* Bảng màu WORDWORTH:
+           - Dark Moss Green: #365004
+           - Apple Green: #8DA432
+           - Flax: #EDE383
+        */
+        body {
+            background-color: #f4f1d6; /* Flax dịu nhẹ làm nền tổng thể */
+            color: #365004;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* 1. SIDEBAR BÊN TRÁI */
+        .sidebar {
+            width: 260px;
+            min-height: 100vh;
+            background-color: #365004; /* Dark Moss Green */
+            color: #EDE383; /* Flax */
+            padding: 1.8rem 1.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+        .sidebar-menu .nav-link {
+            color: #EDE383;
+            border-radius: 14px;
+            padding: 0.7rem 1rem;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .sidebar-menu .nav-link:hover {
+            background-color: rgba(141, 164, 50, 0.25);
+            color: #ffffff;
+        }
+        .sidebar-menu .nav-link.active {
+            background-color: #EDE383; /* Flax */
+            color: #365004; /* Dark Moss Green */
+            font-weight: 700;
+        }
+        .badge-count {
+            background-color: #8DA432; /* Apple Green */
+            color: #365004;
+            font-weight: 700;
+            border-radius: 999px;
+            padding: 2px 9px;
+            font-size: 0.78rem;
+        }
+
+        /* 2. KHUNG NỘI DUNG CHÍNH BÊN PHẢI */
+        .main-content {
+            flex-grow: 1;
+            padding: 1.5rem 2rem;
+        }
+        .card-dashboard {
+            background-color: #ffffff;
+            border: 1.5px solid rgba(141, 164, 50, 0.45);
+            border-radius: 20px;
+            box-shadow: 0 6px 20px rgba(54, 80, 4, 0.06);
+        }
+
+        /* Thanh tìm kiếm trên cùng */
+        .search-pill {
+            background-color: #faf8e8;
+            border: 1.5px solid #8DA432;
+            border-radius: 999px;
+            padding: 4px 6px 4px 16px;
+            display: flex;
+            align-items: center;
+        }
+        .search-pill input {
+            border: none;
+            background: transparent;
+            outline: none;
+            color: #365004;
+            font-size: 0.92rem;
+            width: 180px;
+        }
+        .btn-circle-sm {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: #8DA432;
+            color: #365004;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-circle-sm:hover {
+            background-color: #365004;
+            color: #EDE383;
+        }
+
+        /* Thẻ hồ sơ lớn */
+        .avatar-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: #EDE383;
+            border: 4px solid #8DA432;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+        .avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .social-circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #365004;
+            color: #EDE383;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .social-circle:hover {
+            background-color: #8DA432;
+            color: #365004;
+            transform: translateY(-2px);
+        }
+
+        /* Timeline Bộ từ đang học */
+        .timeline-wrapper {
+            position: relative;
+            padding-left: 28px;
+        }
+        .timeline-wrapper::before {
+            content: "";
+            position: absolute;
+            left: 9px;
+            top: 24px;
+            bottom: 24px;
+            width: 2px;
+            background-color: #8DA432;
+        }
+        .timeline-item {
+            position: relative;
+            background-color: #faf8e8; /* Flax rất nhạt */
+            border: 1.5px solid rgba(141, 164, 50, 0.5);
+            border-radius: 16px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 1rem;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -26px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #EDE383;
+            border: 3px solid #365004;
+        }
+        .timeline-dot.done {
+            background-color: #8DA432;
+        }
+        .topic-icon-box {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background-color: #EDE383;
+            color: #365004;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+        }
+        .status-pill-done {
+            background-color: #8DA432;
+            color: #365004;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        .status-pill-progress {
+            background-color: #365004;
+            color: #EDE383;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        /* Thẻ nâng cấp bên phải */
+        .promo-card {
+            background-color: #365004; /* Dark Moss Green */
+            color: #EDE383;
+            border-radius: 20px;
+            padding: 1.5rem;
+        }
+        .btn-flax {
+            background-color: #8DA432; /* Apple Green */
+            color: #365004;
+            font-weight: 700;
+            border-radius: 999px;
+            border: none;
+        }
+        .btn-flax:hover {
+            background-color: #EDE383;
+            color: #365004;
+        }
+
+        /* Responsive cho màn hình nhỏ */
+        @media (max-width: 991px) {
+            .layout-wrapper {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="d-flex layout-wrapper">
+
+        <!-- 1. SIDEBAR BÊN TRÁI -->
+        <aside class="sidebar">
+            <div>
+                <div class="mb-4 px-2">
+                    <small class="text-uppercase opacity-75">WORDWORTH</small>
+                    <h4 class="fw-bold mb-0">Hồ sơ học viên</h4>
+                </div>
+
+                <nav class="nav flex-column sidebar-menu">
+                    <a class="nav-link active" href="thongtincanhan.html">
+                        <span><i class="bi bi-person me-2"></i> Hồ sơ của tôi</span>
+                    </a>
+                    <a class="nav-link" href="khotu.html">
+                        <span><i class="bi bi-book me-2"></i> Bộ từ của tôi</span>
+                        <span class="badge-count">4</span>
+                    </a>
+                    <a class="nav-link" href="trangchu.html#tro-choi">
+                        <span><i class="bi bi-controller me-2"></i> Trò chơi đã chơi</span>
+                        <span class="badge-count">3</span>
+                    </a>
+                    <a class="nav-link" href="#">
+                        <span><i class="bi bi-award me-2"></i> Huy hiệu</span>
+                        <span class="badge-count">2</span>
+                    </a>
+                    <a class="nav-link" href="trangchu.html">
+                        <span><i class="bi bi-house-door me-2"></i> Về trang chủ</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Trang trí góc dưới sidebar -->
+            <div class="p-3 rounded-4 mt-4" style="background-color: rgba(237, 227, 131, 0.12); border: 1px dashed #8DA432;">
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <i class="bi bi-leaf-fill" style="color: #8DA432; font-size: 1.3rem;"></i>
+                    <span class="fw-bold">Chuỗi 7 ngày học!</span>
+                </div>
+                <small class="d-block mb-2 opacity-75">Duy trì thói quen ôn 20 từ mỗi ngày nhé.</small>
+                <a href="dangnhap.html" class="btn btn-sm btn-flax w-100">Đăng xuất</a>
+            </div>
+        </aside>
+
+        <!-- 2. NỘI DUNG DASHBOARD BÊN PHẢI -->
+        <main class="main-content">
+
+            <!-- Thanh Topbar -->
+            <div class="card-dashboard px-4 py-3 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <h4 class="fw-bold mb-0">Hồ sơ của tôi</h4>
+
+                <div class="d-flex align-items-center gap-3">
+                    <div class="search-pill">
+                        <input type="text" placeholder="Tìm bộ từ, hoạt động...">
+                        <button type="button" class="btn-circle-sm">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                    <button type="button" class="btn position-relative p-1" style="color: #365004;" title="Thông báo">
+                        <i class="bi bi-bell fs-5"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle p-1 rounded-circle" style="background-color: #8DA432;"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thẻ Thông Tin Cá Nhân Lớn -->
+            <section class="card-dashboard p-4 mb-4">
+                <div class="row align-items-center g-4">
+                    <div class="col-md-3 text-center">
+                        <div class="avatar-circle">
+                            <!-- Dán link ảnh đại diện của bạn vào src -->
+                            <img id="anh-dai-dien" src="" alt="Avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <i class="bi bi-person-fill" style="font-size: 4.5rem; color: #365004; display: none;"></i>
+                        </div>
+                    </div>
+
+                    <div class="col-md-9">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h2 class="fw-bold mb-0" id="ten-nguoi-dung">Yến</h2>
+                            <button type="button" class="btn btn-sm px-3 py-1 rounded-3" style="background-color: #EDE383; color: #365004; border: 1.5px solid #8DA432; font-weight: 600;" data-bs-toggle="modal" data-bs-target="#modalSuaHoSo">
+                                <i class="bi bi-pencil-square me-1"></i> Sửa hồ sơ
+                            </button>
+                        </div>
+
+                        <ul class="list-unstyled mb-3">
+                            <li class="mb-2"><i class="bi bi-calendar3 me-2" style="color: #8DA432;"></i> Ngày tham gia : 06/12/2026</li>
+                            <li class="mb-2"><i class="bi bi-geo-alt me-2" style="color: #8DA432;"></i> Khu vực : <span id="khu-vuc-nguoi-dung">TP. Hồ Chí Minh, Việt Nam</span></li>
+                            <li class="mb-2"><i class="bi bi-bullseye me-2" style="color: #8DA432;"></i> Mục tiêu : <span id="muc-tieu-nguoi-dung">20 từ vựng / ngày</span></li>
+                            <li class="mb-2"><i class="bi bi-envelope me-2" style="color: #8DA432;"></i> Email : <span id="email-nguoi-dung">mo@wordworth.vn</span></li>
+                        </ul>
+
+                        <!-- Hàng icon mạng xã hội tròn -->
+                        <div class="d-flex gap-2">
+                            <a href="#" class="social-circle" title="Instagram"><i class="bi bi-instagram"></i></a>
+                            <a href="#" class="social-circle" title="Facebook"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="social-circle" title="YouTube"><i class="bi bi-youtube"></i></a>
+                            <a href="#" class="social-circle" title="Website"><i class="bi bi-globe2"></i></a>
+                            <a href="#" class="social-circle" title="Email"><i class="bi bi-envelope-fill"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hàng giữa: 2 cột (Bộ từ của tôi + Thống kê/Nâng cấp) -->
+            <div class="row g-4 mb-4">
+
+                <!-- Cột trái: Bộ từ của tôi (dạng Timeline) -->
+                <div class="col-lg-7">
+                    <div class="card-dashboard p-4 h-100">
+                        <h5 class="fw-bold mb-4">Bộ từ của tôi</h5>
+
+                        <div class="timeline-wrapper">
+                            <!-- Mục 1 -->
+                            <div class="timeline-item">
+                                <span class="timeline-dot done"></span>
+                                <div class="d-flex align-items-center justify-content-between gap-3">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="topic-icon-box"><i class="bi bi-tree"></i></div>
+                                        <div>
+                                            <h6 class="fw-bold mb-1">Chủ đề Môi trường</h6>
+                                            <small class="text-muted d-block">Từ vựng bảo vệ thiên nhiên & khí hậu</small>
+                                            <small class="fw-semibold" style="color: #8DA432;">20 từ vựng</small>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="status-pill-done d-inline-block mb-2">Hoàn thành</span><br>
+                                        <a href="khotu.html" class="btn-circle-sm text-decoration-none"><i class="bi bi-chevron-right"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mục 2 -->
+                            <div class="timeline-item">
+                                <span class="timeline-dot done"></span>
+                                <div class="d-flex align-items-center justify-content-between gap-3">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="topic-icon-box"><i class="bi bi-laptop"></i></div>
+                                        <div>
+                                            <h6 class="fw-bold mb-1">Chủ đề Máy tính</h6>
+                                            <small class="text-muted d-block">Thuật ngữ tin học & công nghệ cơ bản</small>
+                                            <small class="fw-semibold" style="color: #8DA432;">20 từ vựng</small>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="status-pill-done d-inline-block mb-2">Hoàn thành</span><br>
+                                        <a href="khotu.html" class="btn-circle-sm text-decoration-none"><i class="bi bi-chevron-right"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mục 3 -->
+                            <div class="timeline-item mb-0">
+                                <span class="timeline-dot"></span>
+                                <div class="d-flex align-items-center justify-content-between gap-3">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="topic-icon-box"><i class="bi bi-flower1"></i></div>
+                                        <div>
+                                            <h6 class="fw-bold mb-1">Chủ đề Sinh học</h6>
+                                            <small class="text-muted d-block">Từ vựng tiếng Anh khoa học tự nhiên</small>
+                                            <small class="fw-semibold" style="color: #8DA432;">20 từ vựng</small>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="status-pill-progress d-inline-block mb-2">Đang học</span><br>
+                                        <a href="khotu.html" class="btn-circle-sm text-decoration-none"><i class="bi bi-chevron-right"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <a href="khotu.html" class="btn btn-sm px-4 py-2 rounded-pill" style="border: 1.5px solid #365004; color: #365004; font-weight: 600;">
+                                Xem tất cả bộ từ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Thành tích + Thẻ gói học -->
+                <div class="col-lg-5 d-flex flex-column gap-4">
+                    <!-- Thẻ trên: Thành tích học tập -->
+                    <div class="card-dashboard p-4">
+                        <h5 class="fw-bold mb-3">Thành tích học tập</h5>
+                        <div class="p-3 rounded-3 mb-3 d-flex justify-content-between align-items-center" style="background-color: #faf8e8; border: 1px solid #8DA432;">
+                            <span class="fw-bold">Tổng từ đã thuộc</span>
+                            <span class="fs-5 fw-bold" style="color: #8DA432;">60 / 80 từ</span>
+                        </div>
+                        <div class="row g-2 text-center">
+                            <div class="col-6">
+                                <div class="p-2 rounded-3" style="background-color: #EDE383; font-weight: 700;">
+                                    <i class="bi bi-fire me-1"></i> 7 ngày liên tiếp
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="p-2 rounded-3" style="background-color: #8DA432; color: #365004; font-weight: 700;">
+                                    <i class="bi bi-star-fill me-1"></i> 450 điểm
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thẻ dưới: Gói WORDWORTH Plus (giống ô Abonnement Premium) -->
+                    <div class="promo-card flex-grow-1 d-flex flex-column justify-content-between">
+                        <div>
+                            <h4 class="fw-bold mb-3">WORDWORTH Plus</h4>
+                            <ul class="list-unstyled small mb-4">
+                                <li class="mb-2"><i class="bi bi-check2 me-2" style="color: #8DA432;"></i> Mở khóa toàn bộ bộ từ nâng cao</li>
+                                <li class="mb-2"><i class="bi bi-check2 me-2" style="color: #8DA432;"></i> Không giới hạn số bộ từ tự tạo</li>
+                                <li class="mb-2"><i class="bi bi-check2 me-2" style="color: #8DA432;"></i> Chế độ ôn tập thông minh</li>
+                                <li class="mb-2"><i class="bi bi-check2 me-2" style="color: #8DA432;"></i> Huy hiệu thành tích đặc biệt</li>
+                            </ul>
+                        </div>
+                        <a href="khotu.html" class="btn btn-flax w-100 py-2">Khám phá ngay</a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Hàng dưới cùng: Hoạt động gần đây -->
+            <section class="card-dashboard p-4">
+                <h5 class="fw-bold mb-3">Hoạt động gần đây</h5>
+
+                <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="topic-icon-box" style="width: 42px; height: 42px; font-size: 1.1rem;"><i class="bi bi-card-text"></i></div>
+                        <div>
+                            <div class="fw-bold">Hoàn thành Flashcards - Môi trường</div>
+                            <small class="text-muted">Đạt 20/20 từ chính xác</small>
+                        </div>
+                    </div>
+                    <small class="text-muted fw-semibold">Hôm nay <i class="bi bi-chevron-right ms-1"></i></small>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="topic-icon-box" style="width: 42px; height: 42px; font-size: 1.1rem;"><i class="bi bi-puzzle"></i></div>
+                        <div>
+                            <div class="fw-bold">Chơi trò chơi Nối từ</div>
+                            <small class="text-muted">Hoàn thành trong 45 giây</small>
+                        </div>
+                    </div>
+                    <small class="text-muted fw-semibold">Hôm qua <i class="bi bi-chevron-right ms-1"></i></small>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center pt-2">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="topic-icon-box" style="width: 42px; height: 42px; font-size: 1.1rem;"><i class="bi bi-award"></i></div>
+                        <div>
+                            <div class="fw-bold">Nhận huy hiệu mới</div>
+                            <small class="text-muted">Chăm chỉ 7 ngày liên tiếp</small>
+                        </div>
+                    </div>
+                    <small class="text-muted fw-semibold">2 ngày trước <i class="bi bi-chevron-right ms-1"></i></small>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modal Chỉnh Sửa Hồ Sơ khi bấm nút "Sửa hồ sơ" -->
+    <div class="modal fade" id="modalSuaHoSo" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border: 2px solid #365004; border-radius: 16px;">
+                <div class="modal-header" style="background-color: #365004; color: #EDE383;">
+                    <h5 class="modal-title fw-bold">Chỉnh sửa hồ sơ</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="form-sua-ho-so">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tên hiển thị</label>
+                            <input type="text" id="input-ten" class="form-control" value="Mơ" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Khu vực</label>
+                            <input type="text" id="input-khu-vuc" class="form-control" value="TP. Hồ Chí Minh, Việt Nam">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Email</label>
+                            <input type="email" id="input-email" class="form-control" value="mo@wordworth.vn" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Link ảnh đại diện</label>
+                            <input type="text" id="input-avatar" class="form-control" placeholder="Dán link ảnh của bạn...">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                        <button type="submit" class="btn btn-flax px-4" data-bs-dismiss="modal">Lưu thông tin</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+       
+    </script>
+</body>
+</html>
