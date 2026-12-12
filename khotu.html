@@ -21,32 +21,44 @@
 
     <!-- 1. THANH ĐIỀU HƯỚNG -->
     <nav class="navbar navbar-expand-lg navbar-custom shadow-sm px-4">
-        <div class="container-fluid">
-            <a class="navbar-brand fw-bold" href="trangchu.html">WORDWORTH</a>
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="trangchu.html">WORDWORTH</a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuChinh">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuChinh">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-            <div class="collapse navbar-collapse" id="menuChinh">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a class="nav-link" href="trangchu.html">Trang Chủ</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active text-decoration-underline" href="khotu.html">Kho Từ</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="trangchu.html#tro-choi">Trò Chơi</a>
-                    </li>
-                </ul>
+        <div class="collapse navbar-collapse" id="menuChinh">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="trangchu.html">Trang Chủ</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active text-decoration-underline" href="khotu.html">Kho Từ</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="trangchu.html#tro-choi">Trò Chơi</a>
+                </li>
+            </ul>
 
-                <a href="dangnhap.html" class="fs-4 nav-link p-0" title="Đăng nhập">
+            <!-- Khối khi CHƯA đăng nhập -->
+            <div id="khu-vuc-chua-dang-nhap" class="d-flex align-items-center gap-2">
+                <a href="dangnhap.html" class="btn btn-sm btn-custom px-3">Đăng nhập</a>
+                <a href="dangky.html" class="btn btn-sm btn-outline-moss px-3">Đăng ký</a>
+            </div>
+
+            <!-- Khối khi ĐÃ đăng nhập (mặc định ẩn bằng d-none, JS sẽ bật lên khi đã đăng nhập) -->
+            <div id="khu-vuc-da-dang-nhap" class="d-none align-items-center gap-2">
+                <a href="thongtincanhan.html" class="fs-4 nav-link p-0" title="Trang cá nhân">
                     <i class="bi bi-person-circle"></i>
                 </a>
+                <button type="button" id="btn-dang-xuat-nav" class="btn btn-sm btn-outline-moss" title="Đăng xuất">
+                    Đăng xuất
+                </button>
             </div>
         </div>
-    </nav>
+    </div>
+</nav>
 
     <!-- 2. NỘI DUNG CHÍNH -->
     <main class="container my-4">
