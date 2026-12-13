@@ -1,0 +1,209 @@
+/* Bảng màu WORDWORTH:
+   - Dark Moss Green: #365004
+   - Apple Green: #8DA432
+   - Flax: #EDE383
+*/
+body {
+    background-color: #EDE383;
+    background-image: radial-gradient(circle at top left, #8DA432 0%, transparent 28%),
+                      radial-gradient(circle at bottom right, #365004 0%, transparent 25%);
+    color: #365004;
+    min-height: 100vh;
+}
+
+.navbar-custom {
+    background-color: #ffffff;
+    border-bottom: 3px solid #8DA432;
+}
+
+.nav-link, .navbar-brand {
+    color: #365004 !important;
+    font-weight: 600;
+}
+
+.nav-link:hover, .navbar-brand:hover {
+    color: #8DA432 !important;
+}
+
+.text-apple-accent {
+    color: #8DA432;
+}
+
+.trophy-icon {
+    font-size: 3.5rem;
+    color: #8DA432;
+}
+
+/* Khung điều khiển & khung câu hỏi */
+.quiz-panel {
+    background-color: #ffffff;
+    border: 3px solid #365004;
+    border-radius: 20px;
+    box-shadow: 0 12px 28px rgba(54, 80, 4, 0.16);
+}
+
+.form-select-moss {
+    background-color: #faf8e6;
+    color: #365004;
+    border: 2px solid #8DA432;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.progress {
+    height: 12px;
+    background-color: #faf8e6;
+    border: 1.5px solid #365004;
+    border-radius: 999px;
+}
+
+.progress-bar-moss {
+    background-color: #8DA432;
+}
+
+.topic-badge {
+    background-color: #8DA432;
+    color: #365004;
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1.5px solid #365004;
+}
+
+.question-word {
+    font-size: 2.3rem;
+    font-weight: 800;
+    color: #365004;
+}
+
+.question-phonetic {
+    font-size: 1.1rem;
+    color: #8DA432;
+    font-weight: 600;
+}
+
+/* Các nút đáp án A, B, C, D */
+.option-btn {
+    width: 100%;
+    text-align: left;
+    background-color: #faf8e6;
+    color: #365004;
+    border: 2px solid #365004;
+    border-radius: 14px;
+    padding: 0.85rem 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.2s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+    background-color: #EDE383;
+    transform: translateY(-2px);
+    box-shadow: 3px 4px 0px #8DA432;
+}
+
+.option-letter {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #8DA432;
+    color: #365004;
+    border: 1.5px solid #365004;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+/* Trạng thái đúng / sai sau khi chọn */
+.option-btn.correct {
+    background-color: #8DA432 !important;
+    color: #365004 !important;
+    border-color: #365004 !important;
+    font-weight: 700;
+}
+
+.option-btn.correct .option-letter {
+    background-color: #365004;
+    color: #EDE383;
+}
+
+.option-btn.wrong {
+    background-color: #f8d7da !important;
+    color: #721c24 !important;
+    border-color: #842029 !important;
+}
+
+.option-btn.wrong .option-letter {
+    background-color: #842029;
+    color: #ffffff;
+    border-color: #842029;
+}
+
+/* Hộp giải thích & ví dụ sau khi trả lời */
+.feedback-box {
+    background-color: #faf8e6;
+    border: 2px dashed #8DA432;
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+}
+
+/* Nút chung */
+.btn-apple {
+    background-color: #8DA432;
+    color: #365004;
+    border: 2px solid #365004;
+    border-radius: 12px;
+    font-weight: 700;
+    transition: all 0.2s;
+}
+
+.btn-apple:hover {
+    background-color: #365004;
+    color: #EDE383;
+}
+
+.btn-moss-outline {
+    background-color: #ffffff;
+    color: #365004;
+    border: 2px solid #365004;
+    border-radius: 12px;
+    font-weight: 700;
+    transition: all 0.2s;
+}
+
+.btn-moss-outline:hover {
+    background-color: #365004;
+    color: #EDE383;
+}
+
+/* Nút tròn ngôi nhà quay về trang chủ */
+.btn-home-circle {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1000;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #8DA432;
+    color: #365004;
+    border: 2px solid #365004;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    text-decoration: none;
+    box-shadow: 0 6px 16px rgba(54, 80, 4, 0.25);
+    transition: all 0.2s ease;
+}
+
+.btn-home-circle:hover {
+    background-color: #365004;
+    color: #EDE383;
+    transform: translateY(-2px) scale(1.05);
+}

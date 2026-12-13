@@ -5,7 +5,7 @@
         */
         body {
                         
-                /* Lớp phủ kem/trắng mờ nhẹ giúp ảnh nền dịu mắt hơn, đặt phía trên ảnh thật */
+                
                 background-image:
                     linear-gradient(rgba(247, 243, 207, 0.45), rgba(220, 230, 184, 0.55)),
                     url("img/nen.jpg");
@@ -19,6 +19,10 @@
             background-color: #EDE383; /* Flax */
             color: #365004; /* Dark Moss Green */
         }
+        nav {
+        position: sticky;
+        top: 0;
+    }
         .navbar-custom {
             background-color: #ffffff;
             border-bottom: 3px solid #8DA432; /* Apple Green */
@@ -84,3 +88,4 @@
         color: #EDE383; /* Flax */
         transform: translateY(-2px);
     }
+    
