@@ -225,3 +225,88 @@ document.addEventListener("DOMContentLoaded", function () {
 
     khoiTaoVanChoi();
 });
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    // Các trang học tập cần bảo vệ nếu mở trực tiếp bằng URL
+    const cacTrangCanDangNhap = [
+        "flashcard.html",
+        "tracnghiem.html",
+        "noitu.html",
+        "khotu.html",
+        "thongtincanhan.html"
+    ];
+
+    const modalEl = document.getElementById("modalYeuCauDangNhap");
+    const noiDungEl = document.getElementById("noi-dung-chan-hoc");
+    const modalInstance = modalEl && window.bootstrap ? new bootstrap.Modal(modalEl) : null;
+
+    function daDangNhapChua() {
+        return localStorage.getItem("daDangNhap") === "true";
+    }
+
+    function moThongBaoChan(tieuDeHoacDich) {
+        if (noiDungEl) {
+            noiDungEl.textContent = tieuDeHoacDich
+                ? `Bạn ơi, hãy đăng nhập để sử dụng "${tieuDeHoacDich}" nhé!`
+                : "Bạn ơi, đăng nhập trước rồi hẵng vào học nhé!";
+        }
+
+        if (modalInstance) {
+            modalInstance.show();
+        } else {
+            alert("Bạn cần đăng nhập để học tiếp. Đang chuyển tới trang đăng nhập...");
+            window.location.href = "dangnhap.html";
+        }
+    }
+
+    // 1. Chặn khi bấm các link/nút học hoặc chơi trên trang chủ / kho từ
+    document.addEventListener("click", function (event) {
+        const mucDuocBam = event.target.closest("a, button");
+        if (!mucDuocBam) return;
+
+        // Cho phép bấm nút trong chính modal đăng nhập/đăng ký
+        if (mucDuocBam.closest("#modalYeuCauDangNhap")) return;
+
+        const href = (mucDuocBam.getAttribute("href") || "").toLowerCase();
+        const laNutHocHoacChoi =
+            mucDuocBam.dataset.yeuCauDangNhap === "true" ||
+            cacTrangCanDangNhap.some(function (trang) {
+                return href.includes(trang);
+            });
+
+        if (laNutHocHoacChoi && !daDangNhapChua()) {
+            event.preventDefault();
+            event.stopPropagation();
+            const tenDich = mucDuocBam.dataset.tenTinhNang || mucDuocBam.textContent.trim();
+            moThongBaoChan(tenDich);
+        }
+    }, true);
+
+    // 2. Chặn khi gửi form tự tạo bộ từ trên trang chủ
+    const formTaoBoTu = document.getElementById("form-tao-bo-tu");
+    if (formTaoBoTu) {
+        formTaoBoTu.addEventListener("submit", function (event) {
+            if (!daDangNhapChua()) {
+                event.preventDefault();
+                event.stopPropagation();
+                moThongBaoChan("Tự thêm bộ từ");
+            }
+        }, true);
+    }
+
+    // 3. Nếu người dùng gõ thẳng link trang học mà chưa đăng nhập thì đá về trang chủ hoặc hiện modal
+    const trangHienTai = window.location.pathname.split("/").pop().toLowerCase();
+    if (cacTrangCanDangNhap.includes(trangHienTai) && !daDangNhapChua()) {
+        if (modalInstance) {
+            modalInstance.show();
+            modalEl.addEventListener("hidden.bs.modal", function () {
+                if (!daDangNhapChua()) {
+                    window.location.href = "trangchu.html";
+                }
+            }, { once: true });
+        } else {
+            window.location.href = "dangnhap.html";
+        }
+    }
+});

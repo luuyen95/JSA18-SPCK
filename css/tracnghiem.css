@@ -207,3 +207,30 @@ body {
     color: #EDE383;
     transform: translateY(-2px) scale(1.05);
 }
+.modal-wordworth {
+    background-color: #faf8e6;
+    color: #365004;
+    border: 3px solid #365004;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 14px 32px rgba(54, 80, 4, 0.25);
+}
+
+.modal-wordworth-header {
+    background-color: #365004;
+    color: #EDE383;
+    border-bottom: 2px solid #8DA432;
+}
+
+.lock-badge {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background-color: #EDE383;
+    color: #365004;
+    border: 2.5px solid #8DA432;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+}
