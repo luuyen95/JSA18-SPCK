@@ -1,32 +1,44 @@
-/* Bảng màu WORDWORTH:
+/* Bảng màu WORDWORTH + phong cách Pixel Arcade Forest:
    - Dark Moss Green: #365004
    - Apple Green: #8DA432
    - Flax: #EDE383
 */
 body {
-    background-color: #EDE383;
-    background-image: radial-gradient(circle at top left, #8DA432 0%, transparent 28%),
-                      radial-gradient(circle at bottom right, #365004 0%, transparent 25%);
+    background-color: #8DA432;
+    background-image:
+        radial-gradient(rgba(54, 80, 4, 0.28) 1.5px, transparent 1.5px),
+        linear-gradient(to right, rgba(237, 227, 131, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(237, 227, 131, 0.14) 1px, transparent 1px);
+    background-size: 12px 12px, 24px 24px, 24px 24px;
     color: #365004;
     min-height: 100vh;
+    font-family: "Courier New", Courier, monospace;
+    box-shadow:
+        inset 0 0 0 12px #365004,
+        inset 0 0 0 18px #6f8624,
+        inset 0 0 0 22px #EDE383;
 }
 
 .navbar-custom {
-    background-color: #ffffff;
-    border-bottom: 3px solid #8DA432;
+    background-color: #EDE383;
+    border-bottom: 4px solid #365004;
+    box-shadow: 0 6px 0 #365004;
 }
 
-.nav-link, .navbar-brand {
+.nav-link,
+.navbar-brand {
     color: #365004 !important;
-    font-weight: 600;
+    font-weight: 800;
+    letter-spacing: 0.5px;
 }
 
-.nav-link:hover, .navbar-brand:hover {
+.nav-link:hover,
+.navbar-brand:hover {
     color: #8DA432 !important;
 }
 
 .text-apple-accent {
-    color: #8DA432;
+    color: #5b7118;
 }
 
 .trophy-icon {
@@ -34,97 +46,112 @@ body {
     color: #8DA432;
 }
 
-/* Khung điều khiển & khung câu hỏi */
+/* Khung điều khiển & khung câu hỏi kiểu tấm đá pixel */
 .quiz-panel {
-    background-color: #ffffff;
-    border: 3px solid #365004;
-    border-radius: 20px;
-    box-shadow: 0 12px 28px rgba(54, 80, 4, 0.16);
+    background-color: #faf8e6;
+    border: 4px solid #365004;
+    border-radius: 6px;
+    box-shadow:
+        inset 0 4px 0 #ffffff,
+        inset 0 -6px 0 #c9be67,
+        8px 8px 0 #365004;
 }
 
 .form-select-moss {
-    background-color: #faf8e6;
+    background-color: #ffffff;
     color: #365004;
-    border: 2px solid #8DA432;
-    border-radius: 10px;
-    font-weight: 600;
+    border: 3px solid #365004;
+    border-radius: 4px;
+    font-weight: 700;
+    box-shadow: inset 0 -3px 0 #d9cf73;
 }
 
 .progress {
-    height: 12px;
-    background-color: #faf8e6;
-    border: 1.5px solid #365004;
-    border-radius: 999px;
+    height: 18px;
+    background-color: #365004;
+    border: 3px solid #365004;
+    border-radius: 2px;
+    padding: 2px;
 }
 
 .progress-bar-moss {
     background-color: #8DA432;
+    box-shadow: inset 0 -3px 0 #5b7118;
+    transition: width 0.25s steps(10);
 }
 
 .topic-badge {
     background-color: #8DA432;
     color: #365004;
-    font-weight: 700;
-    font-size: 0.82rem;
-    padding: 5px 14px;
-    border-radius: 999px;
-    border: 1.5px solid #365004;
+    border: 2px solid #365004;
+    font-weight: 800;
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 4px;
+    box-shadow: 2px 2px 0 #365004;
 }
 
 .question-word {
     font-size: 2.3rem;
-    font-weight: 800;
+    font-weight: 900;
     color: #365004;
+    letter-spacing: 0.8px;
 }
 
 .question-phonetic {
     font-size: 1.1rem;
-    color: #8DA432;
-    font-weight: 600;
+    color: #5b7118;
+    font-weight: 700;
 }
 
-/* Các nút đáp án A, B, C, D */
+/* Nút đáp án A, B, C, D dạng nút đá nổi 3D */
 .option-btn {
     width: 100%;
     text-align: left;
-    background-color: #faf8e6;
+    background-color: #EDE383;
     color: #365004;
-    border: 2px solid #365004;
-    border-radius: 14px;
+    border: 3px solid #365004;
+    border-radius: 6px;
     padding: 0.85rem 1.1rem;
-    font-weight: 600;
+    font-weight: 800;
     display: flex;
     align-items: center;
     gap: 12px;
-    transition: all 0.2s ease;
+    box-shadow:
+        inset 0 3px 0 #fff8b8,
+        inset 0 -5px 0 #c4b85e,
+        0 5px 0 #365004;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
 }
 
 .option-btn:hover:not(:disabled) {
-    background-color: #EDE383;
-    transform: translateY(-2px);
-    box-shadow: 3px 4px 0px #8DA432;
+    background-color: #f4eb9c;
+}
+
+.option-btn:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: inset 0 2px 0 #c4b85e, 0 1px 0 #365004;
 }
 
 .option-letter {
     width: 34px;
     height: 34px;
-    border-radius: 50%;
+    border-radius: 4px;
     background-color: #8DA432;
     color: #365004;
-    border: 1.5px solid #365004;
+    border: 2px solid #365004;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-weight: 800;
+    font-weight: 900;
     flex-shrink: 0;
 }
 
-/* Trạng thái đúng / sai sau khi chọn */
 .option-btn.correct {
     background-color: #8DA432 !important;
     color: #365004 !important;
     border-color: #365004 !important;
-    font-weight: 700;
+    box-shadow: inset 0 -4px 0 #5b7118, 0 3px 0 #365004;
 }
 
 .option-btn.correct .option-letter {
@@ -136,6 +163,7 @@ body {
     background-color: #f8d7da !important;
     color: #721c24 !important;
     border-color: #842029 !important;
+    box-shadow: 0 3px 0 #842029;
 }
 
 .option-btn.wrong .option-letter {
@@ -144,93 +172,92 @@ body {
     border-color: #842029;
 }
 
-/* Hộp giải thích & ví dụ sau khi trả lời */
+/* Hộp giải thích sau khi trả lời */
 .feedback-box {
-    background-color: #faf8e6;
-    border: 2px dashed #8DA432;
-    border-radius: 14px;
+    background-color: #365004;
+    color: #EDE383;
+    border: 3px dashed #8DA432;
+    border-radius: 6px;
     padding: 1rem 1.2rem;
 }
 
-/* Nút chung */
+/* Nút bấm chung */
+.btn-apple,
+.btn-moss-outline {
+    border: 3px solid #365004;
+    border-radius: 6px;
+    font-weight: 800;
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+}
+
 .btn-apple {
     background-color: #8DA432;
     color: #365004;
-    border: 2px solid #365004;
-    border-radius: 12px;
-    font-weight: 700;
-    transition: all 0.2s;
+    box-shadow:
+        inset 0 3px 0 #b7cf57,
+        inset 0 -5px 0 #5b7118,
+        0 5px 0 #365004;
 }
 
 .btn-apple:hover {
-    background-color: #365004;
-    color: #EDE383;
+    background-color: #9bb33d;
+    color: #365004;
+}
+
+.btn-apple:active {
+    transform: translateY(4px);
+    box-shadow: inset 0 2px 0 #5b7118, 0 1px 0 #365004;
 }
 
 .btn-moss-outline {
-    background-color: #ffffff;
+    background-color: #EDE383;
     color: #365004;
-    border: 2px solid #365004;
-    border-radius: 12px;
-    font-weight: 700;
-    transition: all 0.2s;
+    box-shadow:
+        inset 0 3px 0 #fff8b8,
+        inset 0 -5px 0 #c4b85e,
+        0 5px 0 #365004;
 }
 
 .btn-moss-outline:hover {
-    background-color: #365004;
-    color: #EDE383;
+    background-color: #f4eb9c;
+    color: #365004;
 }
 
-/* Nút tròn ngôi nhà quay về trang chủ */
+.btn-moss-outline:active {
+    transform: translateY(4px);
+    box-shadow: inset 0 2px 0 #c4b85e, 0 1px 0 #365004;
+}
+
+/* Nút quay về trang chủ */
 .btn-home-circle {
     position: fixed;
     bottom: 24px;
     right: 24px;
     z-index: 1000;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background-color: #8DA432;
+    width: 56px;
+    height: 56px;
+    border-radius: 6px;
+    background-color: #EDE383;
     color: #365004;
-    border: 2px solid #365004;
+    border: 3px solid #365004;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.3rem;
+    font-size: 1.4rem;
     text-decoration: none;
-    box-shadow: 0 6px 16px rgba(54, 80, 4, 0.25);
-    transition: all 0.2s ease;
+    box-shadow:
+        inset 0 3px 0 #fff8b8,
+        inset 0 -5px 0 #c4b85e,
+        0 6px 0 #365004;
+    transition: transform 0.08s ease, box-shadow 0.08s ease;
 }
 
 .btn-home-circle:hover {
-    background-color: #365004;
-    color: #EDE383;
-    transform: translateY(-2px) scale(1.05);
-}
-.modal-wordworth {
-    background-color: #faf8e6;
+    background-color: #8DA432;
     color: #365004;
-    border: 3px solid #365004;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 14px 32px rgba(54, 80, 4, 0.25);
 }
 
-.modal-wordworth-header {
-    background-color: #365004;
-    color: #EDE383;
-    border-bottom: 2px solid #8DA432;
-}
-
-.lock-badge {
-    width: 68px;
-    height: 68px;
-    border-radius: 50%;
-    background-color: #EDE383;
-    color: #365004;
-    border: 2.5px solid #8DA432;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
+.btn-home-circle:active {
+    transform: translateY(4px);
+    box-shadow: inset 0 2px 0 #5b7118, 0 2px 0 #365004;
 }

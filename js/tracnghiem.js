@@ -213,7 +213,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
             col.appendChild(btn);
-            danhSachDapAnEl.appendChild(col);
+            danhSachDapAnEl.appendChild(col); 
         });
     }
 

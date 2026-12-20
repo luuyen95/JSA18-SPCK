@@ -99,3 +99,135 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 });
+
+
+
+
+// thêm bộ từ
+document.addEventListener("DOMContentLoaded", function () {
+    const STORAGE_KEY = "wordworth_bo_tu_nguoi_dung";
+
+    const cardsMacDinh = [
+        { name: "Môi trường", image: "img/moitruong.jpg", soTu: 20, tuVung: [] },
+        { name: "Thiên Nhiên", image: "img/thiennhien.jpg", soTu: 20, tuVung: [] },
+        { name: "Sinh Học", image: "img/sinhhoc.jpg", soTu: 20, tuVung: [] },
+        { name: "Máy Tính", image: "img/maytinh.jpg", soTu: 20, tuVung: [] }
+    ];
+
+    const LoadCard = document.getElementById("DanhSoBoTu");
+    const formTaoBoTu = document.getElementById("form-tao-bo-tu");
+
+    function layBoTuNguoiDung() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function luuBoTuNguoiDung(danhSach) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(danhSach));
+    }
+
+    function tachDanhSachTu(chuoiNhap) {
+        return chuoiNhap
+            .split(",")
+            .map(function (muc) { return muc.trim(); })
+            .filter(Boolean)
+            .map(function (muc) {
+                const phanCach = muc.split(":");
+                return {
+                    tu: (phanCach[0] || "").trim(),
+                    nghia: (phanCach.slice(1).join(":") || "").trim()
+                };
+            })
+            .filter(function (item) { return item.tu.length > 0; });
+    }
+
+    function loadcards() {
+        if (!LoadCard) return;
+
+        const tatCaCards = [...cardsMacDinh, ...layBoTuNguoiDung()];
+        LoadCard.innerHTML = "";
+
+        tatCaCards.forEach(function (card) {
+            const col = document.createElement("div");
+            col.className = "card card-custom";
+            col.style.width = "16rem";
+
+            const img = document.createElement("img");
+            img.src = card.image || "img/banner02.jpg";
+            img.alt = card.name;
+            img.className = "card-img-top";
+            img.style.height = "130px";
+            img.style.objectFit = "cover";
+            img.style.backgroundColor = "#8DA432";
+            img.onerror = function () {
+                this.src = "img/banner02.jpg";
+            };
+
+            const body = document.createElement("div");
+            body.className = "card-body";
+
+            const title = document.createElement("h4");
+            title.className = "card-title fw-bold";
+            title.textContent = card.name;
+
+            const count = document.createElement("p");
+            count.className = "card-text";
+            count.textContent = (card.soTu || 0) + " từ";
+
+            const link = document.createElement("a");
+            link.href = "flashcard.html";
+            link.className = "btn btn-sm btn-custom";
+            link.textContent = "Học ngay";
+
+            body.appendChild(title);
+            body.appendChild(count);
+            body.appendChild(link);
+
+            col.appendChild(img);
+            col.appendChild(body);
+            LoadCard.appendChild(col);
+        });
+    }
+
+    if (formTaoBoTu) {
+        formTaoBoTu.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const inputTen = document.getElementById("ten-bo-tu");
+            const inputAnh = document.getElementById("anh-bo-tu");
+            const textareaTu = document.getElementById("danh-sach-tu");
+
+            const tenBoTu = inputTen ? inputTen.value.trim() : "";
+            const anhBoTu = inputAnh ? inputAnh.value.trim() : "";
+            const chuoiTu = textareaTu ? textareaTu.value.trim() : "";
+
+            if (!tenBoTu || !chuoiTu) return;
+
+            const danhSachTu = tachDanhSachTu(chuoiTu);
+            if (danhSachTu.length === 0) return;
+
+            const boTuMoi = {
+                name: tenBoTu,
+                image: anhBoTu || "img/banner02.jpg",
+                soTu: danhSachTu.length,
+                tuVung: danhSachTu,
+                isCustom: true
+            };
+
+            const danhSachHienTai = layBoTuNguoiDung();
+            danhSachHienTai.push(boTuMoi);
+            luuBoTuNguoiDung(danhSachHienTai);
+
+            loadcards();
+            formTaoBoTu.reset();
+            LoadCard?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+    }
+
+    loadcards();
+});
