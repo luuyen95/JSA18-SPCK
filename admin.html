@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Trị - WORDWORTH</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <div class="d-flex admin-layout">
+
+        <!-- Sidebar quản trị -->
+        <aside class="admin-sidebar p-4">
+            <div>
+                <small class="text-uppercase opacity-75">WORDWORTH</small>
+                <h4 class="fw-bold mb-4">Admin Panel</h4>
+
+                <nav class="nav flex-column admin-menu gap-1">
+                    <a class="nav-link active" href="admin.html">
+                        <span><i class="bi bi-speedometer2 me-2"></i> Tổng quan</span>
+                    </a>
+                    <a class="nav-link" href="#quan-ly-bo-tu">
+                        <span><i class="bi bi-collection me-2"></i> Quản lý bộ từ</span>
+                    </a>
+                    <a class="nav-link" href="khotu.html">
+                        <span><i class="bi bi-book me-2"></i> Xem Kho Từ</span>
+                    </a>
+                    <a class="nav-link" href="trangchu.html">
+                        <span><i class="bi bi-house-door me-2"></i> Trang Chủ</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="admin-user-box p-3 rounded-4 mt-4">
+                <div class="fw-bold mb-1" id="admin-ten-hien-thi">ngocyen</div>
+                <small class="d-block opacity-75 mb-3">Quyền: Quản trị viên</small>
+                <button type="button" id="btn-dang-xuat-admin" class="btn btn-sm btn-apple w-100">
+                    <i class="bi bi-box-arrow-right me-1"></i> Đăng xuất
+                </button>
+            </div>
+        </aside>
+
+        <!-- Nội dung chính -->
+        <main class="admin-main p-4">
+
+            <header class="admin-card p-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div>
+                    <h2 class="fw-bold mb-1">Bảng Điều Khiển Admin</h2>
+                    <p class="mb-0 opacity-75">Quản lý bộ từ vựng và dữ liệu hiển thị của WORDWORTH.</p>
+                </div>
+                <span class="badge-role">
+                    <i class="bi bi-shield-check me-1"></i> ADMIN: ngocyen
+                </span>
+            </header>
+
+            <!-- 4 thẻ thống kê -->
+            <section class="row g-3 mb-4">
+                <div class="col-sm-6 col-xl-3">
+                    <div class="admin-card p-3">
+                        <div class="small fw-semibold opacity-75">Tổng bộ từ</div>
+                        <div class="fs-2 fw-bold" id="thong-ke-bo-tu">0</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="admin-card p-3">
+                        <div class="small fw-semibold opacity-75">Tổng từ vựng</div>
+                        <div class="fs-2 fw-bold" id="thong-ke-tu">0</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="admin-card p-3">
+                        <div class="small fw-semibold opacity-75">Học viên hoạt động</div>
+                        <div class="fs-2 fw-bold">128</div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-xl-3">
+                    <div class="admin-card p-3">
+                        <div class="small fw-semibold opacity-75">Trò chơi ôn từ</div>
+                        <div class="fs-2 fw-bold">3</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Form thêm bộ từ nhanh -->
+            <section id="quan-ly-bo-tu" class="admin-card p-4 mb-4">
+                <h5 class="fw-bold mb-3">Thêm bộ từ mới</h5>
+                <form id="form-admin-them-bo-tu" class="row g-3">
+                    <div class="col-md-4">
+                        <label for="admin-ten-bo-tu" class="form-label fw-semibold">Tên bộ từ</label>
+                        <input type="text" id="admin-ten-bo-tu" class="form-control input-moss" placeholder="VD: IELTS Writing" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="admin-nhom-bo-tu" class="form-label fw-semibold">Nhóm chủ đề</label>
+                        <select id="admin-nhom-bo-tu" class="form-select input-moss">
+                            <option value="tu-nhien">Khoa học & Tự nhiên</option>
+                            <option value="doi-song">Công nghệ & Đời sống</option>
+                            <option value="hoc-thuat">Học thuật & IELTS</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="admin-so-tu" class="form-label fw-semibold">Số từ</label>
+                        <input type="number" id="admin-so-tu" class="form-control input-moss" min="1" value="20" required>
+                    </div>
+                    <div class="col-md-3 d-flex align-items-end">
+                        <button type="submit" class="btn btn-apple w-100">
+                            <i class="bi bi-plus-circle me-1"></i> Thêm bộ từ
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Bảng danh sách bộ từ -->
+            <section class="admin-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Danh sách bộ từ vựng</h5>
+                    <button type="button" id="btn-khoi-phuc-mac-dinh" class="btn btn-sm btn-moss-outline">
+                        Khôi phục mặc định
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-moss align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Tên bộ từ</th>
+                                <th>Nhóm</th>
+                                <th>Số từ</th>
+                                <th class="text-end">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bang-bo-tu-admin"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

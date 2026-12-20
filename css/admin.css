@@ -1,0 +1,116 @@
+/* Bảng màu WORDWORTH:
+   - Dark Moss Green: #365004
+   - Apple Green: #8DA432
+   - Flax: #EDE383
+*/
+body {
+    background-color: #EDE383;
+    color: #365004;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.admin-sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background-color: #365004;
+    color: #EDE383;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.admin-menu .nav-link {
+    color: #EDE383;
+    border-radius: 12px;
+    padding: 0.65rem 0.9rem;
+    font-weight: 600;
+}
+
+.admin-menu .nav-link.active,
+.admin-menu .nav-link:hover {
+    background-color: #8DA432;
+    color: #365004;
+}
+
+.admin-user-box {
+    background-color: rgba(237, 227, 131, 0.14);
+    border: 1.5px dashed #8DA432;
+}
+
+.admin-main {
+    flex-grow: 1;
+}
+
+.admin-card {
+    background-color: #ffffff;
+    border: 2.5px solid #365004;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px rgba(54, 80, 4, 0.1);
+}
+
+.badge-role {
+    background-color: #8DA432;
+    color: #365004;
+    border: 2px solid #365004;
+    border-radius: 999px;
+    padding: 0.45rem 1rem;
+    font-weight: 700;
+}
+
+.input-moss {
+    background-color: #faf8e6;
+    color: #365004;
+    border: 2px solid #8DA432;
+    border-radius: 10px;
+}
+
+.input-moss:focus {
+    background-color: #ffffff;
+    color: #365004;
+    border-color: #365004;
+    box-shadow: 0 0 0 0.15rem rgba(141, 164, 50, 0.35);
+}
+
+.table-moss thead th {
+    background-color: #EDE383;
+    color: #365004;
+    border-bottom: 2px solid #365004;
+}
+
+.btn-apple {
+    background-color: #8DA432;
+    color: #365004;
+    border: 2px solid #365004;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.btn-apple:hover {
+    background-color: #365004;
+    color: #EDE383;
+}
+
+.btn-moss-outline {
+    background-color: #ffffff;
+    color: #365004;
+    border: 2px solid #365004;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+.btn-moss-outline:hover {
+    background-color: #365004;
+    color: #EDE383;
+}
+
+@media (max-width: 991px) {
+    .admin-layout {
+        flex-direction: column;
+    }
+    .admin-sidebar {
+        width: 100%;
+        min-height: auto;
+    }
+}
