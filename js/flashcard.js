@@ -88,7 +88,7 @@ let chuDeHienTai = "moi-truong";
 
         // Nút thẻ trước / sau
         document.getElementById("btn-truoc").addEventListener("click", function () {
-            viTriHienTai = (viTriHienTai - 1 + danhSachHienTai.length) % danhSachHienTai.length;
+            viTriHienTai = (viTriHienTai - 1 + danhSachHienTai.length) % danhSachHienTai.length; 
             hienThiThe();
         });
 
