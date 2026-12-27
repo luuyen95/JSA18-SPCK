@@ -7,17 +7,84 @@
             background-color: #EDE383; /* Flax */
             color: #365004; /* Dark Moss Green */
         }
-        .navbar-custom {
-            background-color: #ffffff;
-            border-bottom: 3px solid #8DA432; /* Apple Green */
-        }
-        .nav-link, .navbar-brand {
-            color: #365004 !important; /* Dark Moss Green */
-            font-weight: 600;
-        }
-        .nav-link:hover, .navbar-brand:hover {
-            color: #8DA432 !important; /* Apple Green */
-        }
+        .navbar-custom.nav-pixel-bar {
+        position: sticky;
+        top: 0;
+        z-index: 1030;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 12px 24px !important;
+        background-color: #EDE383;
+        border: none;
+        border-bottom: 4px solid #365004;
+        border-radius: 0;
+        box-shadow: 0 4px 0 rgba(54, 80, 4, 0.25);
+        font-family: "Courier New", Courier, monospace;
+    }
+
+    .nav-pixel-bar .navbar-brand {
+        color: #365004 !important;
+        font-weight: 800;
+        letter-spacing: 1px;
+        margin-right: 28px;
+    }
+
+    .nav-pixel-bar .navbar-nav {
+        gap: 22px;
+        align-items: center;
+    }
+
+    .nav-pixel-bar .nav-link {
+        color: #365004 !important;
+        font-weight: 700;
+        font-size: 0.98rem;
+        padding: 4px 2px !important;
+        border-radius: 0;
+        background: transparent !important;
+        box-shadow: none !important;
+        transform: none !important;
+        text-decoration: none;
+    }
+
+    .nav-pixel-bar .nav-link:hover {
+        color: #5b7118 !important;
+    }
+
+    .nav-pixel-bar .nav-link.active {
+        color: #365004 !important;
+        font-weight: 800;
+        text-decoration: underline !important;
+        text-underline-offset: 5px;
+        text-decoration-thickness: 2px;
+        border: none !important;
+    }
+
+    #khu-vuc-da-dang-nhap .nav-link.p-0 {
+        width: auto;
+        height: auto;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0;
+        color: #365004 !important;
+    }
+
+    #khu-vuc-chua-dang-nhap .btn-custom {
+        background-color: #8DA432;
+        color: #365004;
+        border: 2px solid #365004;
+        border-radius: 4px;
+        font-weight: 700;
+    }
+
+    #khu-vuc-chua-dang-nhap .btn-outline-moss,
+    #khu-vuc-da-dang-nhap .btn-outline-moss {
+        background-color: transparent;
+        color: #365004;
+        border: 1.5px solid #365004;
+        border-radius: 4px;
+        font-weight: 700;
+    }
         .header-box {
             background-color: #365004; /* Dark Moss Green */
             color: #EDE383; /* Flax */
